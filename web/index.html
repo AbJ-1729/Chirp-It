@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFD31A">
+<meta name="description" content="An open chat for the room you're in. Send messages, links, photos and files to every phone nearby, as sound.">
+<title>Chirp It</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chirp It">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5 12 20a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Chirp It</div>
+  <button id="listen" class="listen" type="button" aria-live="polite"><span class="listen-dot" aria-hidden="true"></span><span id="listenText">Tap to listen</span></button>
+  <button id="openSettings" class="icon-btn" type="button" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<main class="feed">
+  <div id="installNote" class="notice hidden"></div>
+  <section id="incoming" class="incoming" aria-live="polite"></section>
+  <section id="items"></section>
+  <p id="empty" class="empty"></p>
+</main>
+
+<footer class="dock">
+  <section id="sending" class="sending hidden" aria-live="polite"></section>
+  <div id="relaying" class="relaying hidden" aria-live="polite"></div>
+  <form id="composer" autocomplete="off">
+    <div id="attachment" class="attachment hidden"></div>
+    <div class="compose-row">
+      <label class="icon-btn attach" title="Add a photo or file">
+        <svg><use href="#i-clip"/></svg><span class="sr">Add a photo or file</span>
+        <input id="fileIn" type="file" hidden>
+      </label>
+      <textarea id="msg" rows="1" placeholder="Message or link" aria-label="Message or link"></textarea>
+      <button id="sendBtn" class="send-btn" type="submit" disabled>Send</button>
+    </div>
+    <p id="estimate" class="estimate"></p>
+  </form>
+</footer>
+
+<dialog id="tour" class="sheet tour"></dialog>
+
+<dialog id="settings" class="sheet">
+  <div class="sheet-head"><h2>Settings</h2><button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <label class="field">Your name <span class="hint">People nearby see it next to what you send.</span>
+    <input id="sName" maxlength="24">
+  </label>
+  <fieldset class="field">
+    <legend>Range</legend>
+    <label class="choice"><input type="radio" name="speed" value="fast"><span><b>Nearby</b><span class="hint">Same room, a few metres apart. Faster.</span></span></label>
+    <label class="choice"><input type="radio" name="speed" value="far"><span><b>Far</b><span class="hint">Big or echoey rooms. About five times slower.</span></span></label>
+  </fieldset>
+  <label class="choice toggle"><input id="sRelay" type="checkbox"><span><b>Pass things on</b><span class="hint">When the room is quiet, your phone passes on what it received to people further away.</span></span></label>
+  <div class="field">
+    <span>Use without internet</span>
+    <p id="sInstall" class="hint"></p>
+    <button id="sInstallBtn" class="secondary hidden" type="button">Install Chirp It</button>
+  </div>
+  <div class="actions">
+    <button id="sTour" class="ghost" type="button">How it works</button>
+    <button id="sClear" class="ghost" type="button">Clear all messages</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
